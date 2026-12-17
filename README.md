@@ -10,7 +10,7 @@ A small, reproducible reinforcement-learning project for classifying PubMedQA qu
 - Validation-only, one-parameter-at-a-time experiments; best configuration is retrained before one final test evaluation.
 - CSV experiment log, before/after validation metrics, reward history, and five test examples.
 - Streamlit app loads the trained adapter, with no paid or remote inference API.
-- Hugging Face upload code and a Colab-ready notebook. Run it to create the executed notebook, metrics, reward plot, and examples required for submission.
+- Hugging Face upload code and an executed Colab notebook with metrics, reward plot, and test examples.
 
 ## Project layout
 
@@ -31,35 +31,35 @@ medical_qa/
 
 ## Run training in Google Colab
 
-1. [Open the notebook in Google Colab](https://colab.research.google.com/github/didibest/pubmedqa-reinforce-medical-qa/blob/main/notebooks/pubmedqa_reinforce.ipynb) and select a free GPU runtime. The first cell clones this public repository when needed.
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/didibest/pubmedqa-reinforce-medical-qa/blob/main/notebooks/pubmedqa_reinforce.ipynb) and select a GPU runtime. The first cell clones this public repository when needed.
 2. Run all cells from top to bottom. The notebook downloads the public dataset and base model, prints split sizes, evaluates the untouched model on validation, runs baseline plus two isolated hyperparameter trials, picks the best validation configuration, retrains it, evaluates the test split once, and prints five test examples.
 3. To publish the adapter, create a Hugging Face write token, set `HF_TOKEN` in Colab Secrets, and run the upload cell. The notebook never uploads a dataset or a user token.
 4. Download the trained adapter folder to run locally, or use its Hugging Face model ID in the app.
 
-The assignment forbids paid inference APIs; training and inference here are local model operations. Colab is optional and may have GPU availability limits. The model's predictions, performance, and training curves are not claimed until the notebook has actually run.
+The notebook was run on a Tesla T4 GPU. The selected run reached 68.24% validation accuracy; its single final test evaluation reached 63.40% (97/153). These are benchmark results, not clinical performance claims. Training and inference use local model operations without paid inference APIs.
 
 ## Run the web app
 
-```bash
+```powershell
+cd "C:\Users\CONFOR TECH\Documents\ChatGPT\lab 4\medical_qa"
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:MEDICAL_QA_ADAPTER="C:\path\to\trained\adapter" # PowerShell
-# export MEDICAL_QA_ADAPTER=/path/to/trained/adapter   # macOS/Linux
+$env:MEDICAL_QA_ADAPTER = "tedja19/pubmedqa-reinforce-qwen05b"
 streamlit run app.py
 ```
 
-`MEDICAL_QA_ADAPTER` may also be a Hugging Face adapter repository ID. The app requires a trained adapter and will show a clear setup message until one is configured. Inference is performed by the downloaded base model plus that adapter, on the local runtime.
+The first launch downloads the base model and adapter. Inference runs locally; no paid answer-generation API is used. `MEDICAL_QA_ADAPTER` may also point to a local adapter folder. The app classifies research evidence and is not for clinical decisions.
 
 ## Reproduce from a terminal
 
-```bash
+```powershell
 pip install -r requirements.txt
+$env:PYTHONPATH = "src"
 python -m medical_qa.application.experiment_runner --output-dir outputs
 ```
 
-When running from the project directory, set `PYTHONPATH=src` first (PowerShell: `$env:PYTHONPATH="src"`). The Colab notebook sets this itself. For Hugging Face upload, authenticate using `huggingface-cli login` or `HF_TOKEN`, and pass `--push-to-hub your-account/pubmedqa-reinforce-qwen05b`.
+For Hugging Face upload, authenticate using `huggingface-cli login` or `HF_TOKEN`, and pass `--push-to-hub your-account/pubmedqa-reinforce-qwen05b`.
 
 ## Reward and safety
 
@@ -71,6 +71,11 @@ The immutable reward is 1 only when the parsed final label matches the dataset's
 - Base model: [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct).
 - Assignment: University Kasdi Merbah Ouargla, FNTIC / GenAI, Lab 04, 2026/2027.
 
-## GitHub and demo video checklist
+## Submission links
 
-This project is published at [didibest/pubmedqa-reinforce-medical-qa](https://github.com/didibest/pubmedqa-reinforce-medical-qa). After training and running the app, add the public Hugging Face adapter URL and a one-minute screen recording of the running app here. The notebook is currently a runnable template; do not describe it as executed until all cells have completed successfully. Never publish credentials or private data.
+- Project source: [didibest/pubmedqa-reinforce-medical-qa](https://github.com/didibest/pubmedqa-reinforce-medical-qa)
+- Executed Colab notebook: [PubMedQA REINFORCE notebook](https://github.com/didibest/pubmedqa-reinforce-medical-qa/blob/main/notebooks/pubmedqa_reinforce.ipynb)
+- Public trained adapter: [tedja19/pubmedqa-reinforce-qwen05b](https://huggingface.co/tedja19/pubmedqa-reinforce-qwen05b)
+- One-minute app demo: [Watch the video](https://drive.google.com/file/d/13aU99D3ZarkLM2X5LhuLm2cwdiVmVbiw/view?usp=sharing)
+
+Make sure the Drive video is viewable by the intended reviewer. Never publish credentials or private data.

@@ -1,6 +1,6 @@
 # PubMedQA with REINFORCE
 
-A small, reproducible reinforcement-learning project for classifying PubMedQA questions as `yes`, `no`, or `maybe`. The policy is a QLoRA/LoRA adapter on `Qwen/Qwen2.5-0.5B-Instruct`; it is optimized from the assignment's binary reward (1 for the correct label, otherwise 0). It is an educational research demo, not a clinical decision tool.
+A small, reproducible reinforcement-learning project for classifying PubMedQA questions as `yes`, `no`, or `maybe`. The policy is a LoRA adapter on `Qwen/Qwen2.5-0.5B-Instruct`; it is optimized from the assignment's binary reward (1 for the correct label, otherwise 0). It is an educational research demo, not a clinical decision tool.
 
 ## Assignment coverage
 
@@ -10,7 +10,7 @@ A small, reproducible reinforcement-learning project for classifying PubMedQA qu
 - Validation-only, one-parameter-at-a-time experiments; best configuration is retrained before one final test evaluation.
 - CSV experiment log, before/after validation metrics, reward history, and five test examples.
 - Streamlit app loads the trained adapter, with no paid or remote inference API.
-- Hugging Face upload code and an executed-in-Colab notebook workflow.
+- Hugging Face upload code and a Colab-ready notebook. Run it to create the executed notebook, metrics, reward plot, and examples required for submission.
 
 ## Project layout
 
@@ -73,4 +73,4 @@ The immutable reward is 1 only when the parsed final label matches the dataset's
 
 ## GitHub and demo video checklist
 
-After training and running the app, push this folder to a **public** GitHub repository. Add the public Hugging Face adapter URL and a one-minute screen recording of the running app to this README. Do not publish credentials, private data, or an unexecuted notebook as though its cells had run.
+This project is published at [didibest/pubmedqa-reinforce-medical-qa](https://github.com/didibest/pubmedqa-reinforce-medical-qa). After training and running the app, add the public Hugging Face adapter URL and a one-minute screen recording of the running app here. The notebook is currently a runnable template; do not describe it as executed until all cells have completed successfully. Never publish credentials or private data.

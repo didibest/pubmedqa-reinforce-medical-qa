@@ -43,6 +43,7 @@ def _load_trainable_policy(rank: int):
         tokenizer.pad_token = tokenizer.eos_token
     dtype = torch.float16 if torch.cuda.is_available() else torch.float32
     base = AutoModelForCausalLM.from_pretrained(BASE_MODEL_ID, torch_dtype=dtype)
+    base.to(torch.device("cuda" if torch.cuda.is_available() else "cpu"))
     target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
     model = get_peft_model(base, LoraConfig(
         r=rank, lora_alpha=rank * 2, lora_dropout=0.05,

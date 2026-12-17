@@ -31,7 +31,7 @@ medical_qa/
 
 ## Run training in Google Colab
 
-1. Open `notebooks/pubmedqa_reinforce.ipynb` in Colab and select a free GPU runtime.
+1. [Open the notebook in Google Colab](https://colab.research.google.com/github/didibest/pubmedqa-reinforce-medical-qa/blob/main/notebooks/pubmedqa_reinforce.ipynb) and select a free GPU runtime. The first cell clones this public repository when needed.
 2. Run all cells from top to bottom. The notebook downloads the public dataset and base model, prints split sizes, evaluates the untouched model on validation, runs baseline plus two isolated hyperparameter trials, picks the best validation configuration, retrains it, evaluates the test split once, and prints five test examples.
 3. To publish the adapter, create a Hugging Face write token, set `HF_TOKEN` in Colab Secrets, and run the upload cell. The notebook never uploads a dataset or a user token.
 4. Download the trained adapter folder to run locally, or use its Hugging Face model ID in the app.
